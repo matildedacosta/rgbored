@@ -1,1 +1,43 @@
 @import "tailwindcss";
+
+@theme {
+  /* Colours */
+  --color-primary: #eed585;
+  --color-primary-light: #f4f3e9;
+  --color-primary-dark: #c2b386;
+  --color-primary-deep: #7a6a3a; /* gold that passes AA contrast on the light background */
+  --color-black: #202021;
+  --color-white: #faf9f6;
+
+  /* Fonts */
+  --font-heading: "Bebas Neue", "Impact", "Arial Narrow", sans-serif;
+  --font-display: "Sedgwick Ave Display", "Brush Script MT", cursive;
+  --font-body: "Libre Baskerville", "Baskerville", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-body text-black antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading leading-none tracking-wide;
+  }
+
+  ::selection {
+    @apply bg-primary text-black;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-primary-deep;
+  }
+}
