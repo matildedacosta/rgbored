@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { NAV_LINKS } from '../../constants/navigation'
 import Logo from './Logo'
+import NavLink from './NavLink'
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -8,20 +9,15 @@ function Header() {
   const closeMenu = () => setIsMenuOpen(false)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-black/90 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-black/5 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Logo />
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex gap-10">
+          <ul className="-mr-3 flex gap-4">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="font-heading text-xl tracking-widest text-white transition-colors hover:text-primary"
-                >
-                  {link.label}
-                </a>
+                <NavLink link={link} className="text-lg" />
               </li>
             ))}
           </ul>
@@ -36,11 +32,11 @@ function Header() {
           onClick={() => setIsMenuOpen((open) => !open)}
         >
           <span
-            className={`h-0.5 w-6 bg-white transition-transform ${isMenuOpen ? 'translate-y-2 rotate-45' : ''}`}
+            className={`h-0.5 w-6 bg-black transition-transform ${isMenuOpen ? 'translate-y-2 rotate-45' : ''}`}
           />
-          <span className={`h-0.5 w-6 bg-white transition-opacity ${isMenuOpen ? 'opacity-0' : ''}`} />
+          <span className={`h-0.5 w-6 bg-black transition-opacity ${isMenuOpen ? 'opacity-0' : ''}`} />
           <span
-            className={`h-0.5 w-6 bg-white transition-transform ${isMenuOpen ? '-translate-y-2 -rotate-45' : ''}`}
+            className={`h-0.5 w-6 bg-black transition-transform ${isMenuOpen ? '-translate-y-2 -rotate-45' : ''}`}
           />
         </button>
       </div>
@@ -48,18 +44,12 @@ function Header() {
       <nav
         id="mobile-menu"
         aria-label="Mobile"
-        className={`border-t border-white/10 md:hidden ${isMenuOpen ? 'block' : 'hidden'}`}
+        className={`border-t border-black/5 md:hidden ${isMenuOpen ? 'block' : 'hidden'}`}
       >
-        <ul className="flex flex-col px-6 py-4">
+        <ul className="flex flex-col gap-1 px-3 py-4">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
-              <a
-                href={link.href}
-                onClick={closeMenu}
-                className="block py-3 font-heading text-3xl tracking-widest text-white transition-colors hover:text-primary"
-              >
-                {link.label}
-              </a>
+              <NavLink link={link} onClick={closeMenu} className="block text-3xl" />
             </li>
           ))}
         </ul>

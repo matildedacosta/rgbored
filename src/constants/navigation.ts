@@ -4,7 +4,6 @@ export type NavLink = {
 }
 
 export const NAV_LINKS: NavLink[] = [
-  { label: 'Work', href: '#work' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Project hub', href: '#project-hub' },
+  { label: 'The Story', href: '#the-story' },
 ]

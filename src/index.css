@@ -7,7 +7,7 @@
   --color-primary-dark: #c2b386;
   --color-primary-deep: #7a6a3a; /* gold that passes AA contrast on the light background */
   --color-black: #202021;
-  --color-white: #f4f3e9;
+  --color-white: #faf9f6;
 
   /* Fonts */
   --font-heading: "Bebas Neue", "Impact", "Arial Narrow", sans-serif;
@@ -21,7 +21,7 @@
   }
 
   body {
-    @apply bg-black font-body text-white antialiased;
+    @apply bg-white font-body text-black antialiased;
   }
 
   h1,
@@ -38,6 +38,6 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-4 outline-primary;
+    @apply outline-2 outline-offset-4 outline-primary-deep;
   }
 }
