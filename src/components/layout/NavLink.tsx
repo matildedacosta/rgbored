@@ -1,3 +1,4 @@
+import { NavLink as RouterNavLink } from 'react-router'
 import type { NavLink as NavLinkType } from '../../constants/navigation'
 
 type NavLinkProps = {
@@ -8,13 +9,13 @@ type NavLinkProps = {
 
 function NavLink({ link, className = '', onClick }: NavLinkProps) {
   return (
-    <a
-      href={link.href}
+    <RouterNavLink
+      to={link.to}
       onClick={onClick}
       className={`rounded-xl px-3 py-1 font-heading tracking-widest text-black transition-colors hover:bg-primary-light ${className}`}
     >
       {link.label}
-    </a>
+    </RouterNavLink>
   )
 }
 

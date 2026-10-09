@@ -1,3 +1,4 @@
+import { PAGE_GUTTER } from '../../constants/layout'
 import { NAV_LINKS } from '../../constants/navigation'
 import { SOCIAL_LINKS } from '../../constants/socials'
 import Logo from './Logo'
@@ -8,13 +9,13 @@ const CURRENT_YEAR = new Date().getFullYear()
 function Footer() {
   return (
     <footer className="border-t border-black/5 bg-white">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-6 md:flex-row md:items-center md:justify-between">
+      <div className={`flex flex-col gap-4 py-6 md:flex-row md:items-center md:justify-between ${PAGE_GUTTER}`}>
         <Logo className="text-xl" />
 
         <nav aria-label="Footer">
           <ul className="-mx-3 flex flex-wrap gap-1">
             {NAV_LINKS.map((link) => (
-              <li key={link.href}>
+              <li key={link.to}>
                 <NavLink link={link} className="text-base" />
               </li>
             ))}
