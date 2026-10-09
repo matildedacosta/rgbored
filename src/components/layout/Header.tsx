@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { PAGE_GUTTER } from '../../constants/layout'
 import { NAV_LINKS } from '../../constants/navigation'
 import Logo from './Logo'
 import NavLink from './NavLink'
@@ -10,13 +11,13 @@ function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-black/5 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <div className={`flex items-center justify-between py-4 ${PAGE_GUTTER}`}>
         <Logo />
 
         <nav aria-label="Main" className="hidden md:block">
           <ul className="-mr-3 flex gap-4">
             {NAV_LINKS.map((link) => (
-              <li key={link.href}>
+              <li key={link.to}>
                 <NavLink link={link} className="text-lg" />
               </li>
             ))}
@@ -46,9 +47,9 @@ function Header() {
         aria-label="Mobile"
         className={`border-t border-black/5 md:hidden ${isMenuOpen ? 'block' : 'hidden'}`}
       >
-        <ul className="flex flex-col gap-1 px-3 py-4">
+        <ul className="flex flex-col gap-1 px-4.5 py-4">
           {NAV_LINKS.map((link) => (
-            <li key={link.href}>
+            <li key={link.to}>
               <NavLink link={link} onClick={closeMenu} className="block text-3xl" />
             </li>
           ))}
