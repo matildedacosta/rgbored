@@ -20,3 +20,9 @@ npm run dev
 - `npm run build` — type-check and build for production
 - `npm run preview` — preview the production build
 - `npm run lint` — lint with oxlint
+
+## Deployment
+
+Hosted on [Vercel](https://vercel.com). Pushes to `main` deploy to production and every pull request gets a preview deployment.
+
+`vercel.json` rewrites all routes to `index.html` so client-side routes (e.g. `/the-story`) work on refresh.
